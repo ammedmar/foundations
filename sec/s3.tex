@@ -695,7 +695,7 @@ For this the following lemma is useful.
 In this section, we define a convention for co-orientations of pullbacks and fiber products.
 More specifically, if $f \colon V \to M$ and $g \colon W \to M$ are transverse smooth maps from manifolds with corners to a manifold without boundary and $f$ is co-oriented, we define a co-orientation of the pullback $f^* \colon V \times_M W \to W$.
 This does not require $g$ to be co-oriented, but if it is, we can compose with $g$ to also get a co-orientation of the fiber product $V \times_M W \to M$.
-Ultimately, this will allow us to define cup products of geometric cochains, and the various properties we will demonstrate for co-orientations of fiber products will be reflected in the standard properties for cup products.
+Ultimately, this will allow us to define geometric cup products of geometric cochains, and the various properties we will demonstrate for co-orientations of fiber products will be reflected in the standard properties for cup products.
 
 Recall that our canonical realization of the topological pullback $P = V \times_M W$ is defined to be $P = \{(x,y) \in V \times W \mid f(x) = g(y)\}$.
 By Joyce \cite[Section 6]{Joy12}, the projections $P \to V$ and $P \to W$ are smooth, and hence so is $f \times_M g \colon P \to M$ given by $(x,y) \to f(x) = g(y)$.
@@ -1068,9 +1068,9 @@ We will show just below that the definition is independent of $N$ and $e$, as we
 \end{remark}
 
 \begin{remark}\label{R: what products exist}
-	We have just shown that, after choosing conventions, the fiber product of two transverse co-oriented maps is co-oriented, and this will eventually lead us to the cup product of geometric cochains.
+	We have just shown that, after choosing conventions, the fiber product of two transverse co-oriented maps is co-oriented, and this will eventually lead us to the geometric cup product of geometric cochains.
 	Analogously, if $f \colon V \to M$ is co-oriented and $W$ is oriented, then the pullback co-orientation $f^* \colon P = V \times_M W \to W$ provides a way to orient $P$, namely if $\beta_W$ is the given globally-defined orientation of $W$ then we can choose $\beta_P$ so that $(\beta_P, \beta_W)$ is the co-orientation of $f^*$ (this is just the induced orientation discussed in \cref{S: co-orientations}).
-	This observation will be utilized below in our construction of the cap product.
+	This observation will be utilized below in our construction of the geometric cap product.
 	However, somewhat surprisingly, the fiber product of two maps with oriented domains cannot necessarily be oriented, and so there is in general no product of geometric chains and hence, in general, no homology product.
 	Such oriented fiber products can be formed if the codomain $M$ is oriented, as in this case there is an equivalence between orientations of domains and co-orientations of maps.
 	But this is not always possible when $M$ is not orientable.
@@ -1579,7 +1579,7 @@ We express the following corollary using Notation \ref{N: implicit notation}.
 \subsection{Exterior products and their relations with fiber products}\label{S: exterior products}
 
 In this section, we consider products of maps that will eventually become the exterior products in geometric homology and cohomology, as well as their relations to fiber products.
-While fiber products, which will eventually be used to define cup and intersection products, require special transversality conditions in order to be defined, exterior products are always fully defined.
+While fiber products, which will eventually be used to define geometric cup and intersection products, require special transversality conditions in order to be defined, exterior products are always fully defined.
 Of course products of oriented manifolds are familiar objects, so we treat them only briefly in the next section.
 Then we consider products of co-oriented maps of manifolds.
 In \cref{S: product relations}, we show that the co-oriented fiber product is the pullback by the diagonal map of the co-oriented exterior product, foreshadowing the classical cohomology relation between exterior products and cup products.
@@ -2159,13 +2159,13 @@ We start with the following version of a well-known fact.
 
 In this section we study properties that involve both orientations and co-orientations.
 In particular, we are mostly interested in the pullback of a co-oriented map $V \to M$ by a map $W \to M$ with $W$ oriented, in which case the co-orientation of the pullback $V \times_M W \to W$ together with the orientation of $W$ produces an induced orientation on $V \times_M W$ as described in \cref{S: co-orientations}.
-As $V \times_M W \to M$ with this orientation will eventually correspond to the cap product when we get to geometric homology and cohomology, we will here refer to this orientation as the \textbf{cap orientation}\index{cap orientation|textbf}\index{orientation!cap}.
+As $V \times_M W \to M$ with this orientation will eventually correspond to the geometric cap product when we get to geometric homology and cohomology, we will here refer to this orientation as the \textbf{cap orientation}\index{cap orientation|textbf}\index{orientation!cap}.
 
 The next results concern cap orientations on $V \times_M W$.
 We note that, by construction, this oriented manifold comes equipped with a map to $W$ and, by composing with the given map $W \to M$, a map to $M$.
 
 We start with the next result, which is yet another Leibniz formula.
-This will lead us eventually to a boundary formula for the cap product of geometric chains and cochains that agrees with that for the boundary of cap products of singular chains and cochains in Spanier \cite[Section 5.6.15]{Span81} and Munkres \cite[Section 66]{Mun84}.
+This will lead us eventually to a boundary formula for the geometric cap product of geometric chains and cochains that agrees with that for the boundary of cap products of singular chains and cochains in Spanier \cite[Section 5.6.15]{Span81} and Munkres \cite[Section 66]{Mun84}.
 It will also be used in \cref{S: intersection map} to demonstrate that our intersection map $\mc I$, relating geometric cochains to cubical cochains of a cubulation, is a chain map.
 This map is a critical component in relating geometric cohomology to other cohomology theories and is also central to the main result about cup products in \cite{FMS-flows}.
 
@@ -2236,7 +2236,7 @@ The following corollary is particularly important and follows immediately from \
 	If $f$ and $g$ are immersions, then this description holds locally.
 \end{corollary}
 
-The next two propositions will eventually correspond to the unital identities for the cap product for geometric chains and cochains.
+The next two propositions will eventually correspond to the unital identities for the geometric cap product for geometric chains and cochains.
 The analogues for singular chains and cochains are the cap product with the cochain $1$ and the cap product with a chain representing the fundamental class, though in this case our underlying spaces do not need to be compact.
 
 \begin{proposition}\label{P: cap with 1}\index{cap orientation!with the identity map}\index{fiber product!with identity map}
@@ -2296,7 +2296,7 @@ The next property relates products of pullbacks with pullbacks of products. Agai
 	So $\beta_Q = (-1)^{(x+y-n)(m-v)}\beta_P \wedge \beta_{P'} = (-1)^{(x+y-n)(m-v)}\beta_{P \times P'}$.
 \end{proof}
 
-The following technical lemma will be used to prove \cref{P: OC mixed associativity}, which will eventually become the associativity relation among cup and cap products, i.e.\ $(a \smile b) \frown x = a \frown (b \frown x)$.
+The following technical lemma will be used to prove \cref{P: OC mixed associativity}, which will eventually become the associativity relation among geometric cup and cap products, i.e.\ $(a \smile b) \frown x = a \frown (b \frown x)$.
 
 \begin{lemma}\label{L: same induced}\index{cap orientation!associativity|(}
 	Let $f \colon V \to M$ and $g \colon W \to M$ be transverse maps from manifolds with corners to a manifold without boundary.
@@ -2656,7 +2656,7 @@ Again, we take all introduced Euclidean spaces to be even-dimensional to simplif
 \end{comment}
 
 
-As a corollary to \cref{P: compare cup and intersection orientations} and some of our previous formulas, we have the following, which will eventually provide associativity between the cap and intersection products.
+As a corollary to \cref{P: compare cup and intersection orientations} and some of our previous formulas, we have the following, which will eventually provide associativity between the geometric cap and intersection products.
 We continue to use the notation of \cref{P: compare cup and intersection orientations}.
 
 \begin{corollary}[Mixed associativity 2]\label{C: cap/intersect}\index{fiber product!mixed associativity}

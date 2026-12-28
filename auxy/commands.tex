@@ -81,3 +81,84 @@
 \newcommand{\pipe}{|}
 \newcommand{\uZ}{\underline{Z}}
 \newcommand{\uY}{\underline{Y}}
+
+\makeatletter
+
+% Helper to store 4 pre-rendered boxes (D, T, S, SS) for a symbol
+\newcommand{\@define@mathbox@symbol}[2]{%
+  \expandafter\newsavebox\csname @box@#1@D\endcsname
+  \expandafter\newsavebox\csname @box@#1@T\endcsname
+  \expandafter\newsavebox\csname @box@#1@S\endcsname
+  \expandafter\newsavebox\csname @box@#1@SS\endcsname
+  \AtBeginDocument{%
+    \sbox{\csname @box@#1@D\endcsname}{$\displaystyle #2$}%
+    \sbox{\csname @box@#1@T\endcsname}{$\textstyle #2$}%
+    \sbox{\csname @box@#1@S\endcsname}{$\scriptstyle #2$}%
+    \sbox{\csname @box@#1@SS\endcsname}{$\scriptscriptstyle #2$}%
+  }%
+  \expandafter\newcommand\csname #1\endcsname{%
+    \mathbin{\mathchoice
+      {\usebox{\csname @box@#1@D\endcsname}}%
+      {\usebox{\csname @box@#1@T\endcsname}}%
+      {\usebox{\csname @box@#1@S\endcsname}}%
+      {\usebox{\csname @box@#1@SS\endcsname}}%
+    }%
+  }%
+}
+
+% Your original size-scaling helper
+\newcommand{\@scaledtikz}[2]{%
+  \begingroup
+  \ifx#1\displaystyle\else
+    \ifx#1\textstyle\else
+      \ifx#1\scriptstyle\scriptsize\else
+        \tiny
+      \fi
+    \fi
+  \fi
+  #2%
+  \endgroup
+}
+
+% Your original drawing commands (with explicit line styles so nothing leaks)
+\newcommand{\@drawbcup}{%
+  \kern0.06em\raisebox{0.35ex}{%
+    \begin{tikzpicture}[line cap=round, line join=miter, solid]
+      \draw[line width=0.05em] (195:0.25em) arc (195:345:0.25em);
+    \end{tikzpicture}%
+  }\kern0.06em%
+}
+
+\newcommand{\@drawbcap}{%
+  \kern0.06em\raisebox{0.35ex}{%
+    \begin{tikzpicture}[line cap=round, line join=miter, solid]
+      \draw[line width=0.05em] (165:0.25em) arc (165:15:0.25em);
+    \end{tikzpicture}%
+  }\kern0.06em%
+}
+
+\newcommand{\@drawbcupbar}{%
+  \kern0.06em\raisebox{0.18ex}{%
+    \begin{tikzpicture}[line cap=round, line join=miter, solid]
+      \draw[line width=0.05em] (195:0.25em) arc (195:345:0.25em);
+      \draw[line width=0.05em] (0, 0.08em) -- (0, -0.395em);
+    \end{tikzpicture}%
+  }\kern0.06em%
+}
+
+\newcommand{\@drawbcapbar}{%
+  \kern0.06em\raisebox{0.18ex}{%
+    \begin{tikzpicture}[line cap=round, line join=miter, solid]
+      \draw[line width=0.05em] (165:0.25em) arc (165:15:0.25em);
+      \draw[line width=0.05em] (0, -0.08em) -- (0, 0.395em);
+    \end{tikzpicture}%
+  }\kern0.06em%
+}
+
+% Define the final math symbols using pre-rendered boxes
+\@define@mathbox@symbol{bcup}{\mathpalette\@scaledtikz\@drawbcup}
+\@define@mathbox@symbol{bcap}{\mathpalette\@scaledtikz\@drawbcap}
+\@define@mathbox@symbol{gcup}{\mathpalette\@scaledtikz\@drawbcupbar}
+\@define@mathbox@symbol{gcap}{\mathpalette\@scaledtikz\@drawbcapbar}
+
+\makeatother

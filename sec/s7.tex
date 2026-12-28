@@ -9,7 +9,7 @@ Consequently, the fiber products do not induce fully-defined chain- and cochain-
 At best we can hope for a partially-defined (co)chain-level pairing, though even this is not clear once we take into account that a geometric chain or cochain is not represented simply by a single isomorphism class of a map $V \to M$ but is rather an equivalence class of such mappings up to triviality and degeneracy.
 
 In \cref{S: chain products}, we address this issue and show that there is a natural notion of transversality among chains and cochains, despite the ambiguity in the representative prechains and precochains.
-We use this to provide partially-defined cup, cap, and intersection pairings among geometric chains and cochains.
+We use this to provide partially-defined geometric cup, cap, and intersection pairings among geometric chains and cochains.
 We consider it important to have such pairings, even when only partially defined, as cochain algebras contain much information that is lost on passage to cohomology.
 For example, the singular cochains of a space are what carry the $E_\infty$-algebra structure, while passage to cohomology often contains just shadows of this structure, such as the Steenrod squares.
 We also provide fully-defined chain and cochain exterior products, though these give us less trouble.
@@ -44,11 +44,11 @@ We conclude with some applications to Poincar\'e duality and umkehr maps.
 	The following is essentially the content of Section~5 of \cite{Lipy14}.
 
 	\begin{proposition}\label{P: product}
-		The pullback product $\uplus_M$ extends linearly to a well-defined, though only partially-defined, product on $C_\Gamma^*(M)$, which in turn passes to a fully-defined product on $H_\Gamma^*(M)$.
+		The pullback product $\gcup_M$ extends linearly to a well-defined, though only partially-defined, product on $C_\Gamma^*(M)$, which in turn passes to a fully-defined product on $H_\Gamma^*(M)$.
 	\end{proposition}
 
 	\begin{proof}
-		To show that $\uplus_M$ is well-defined, we check that if $f = 0$ in $C_\Gamma^*(M)$, so is $f \uplus_M g$ for any $g \colon V \to M$.
+		To show that $\gcup_M$ is well-defined, we check that if $f = 0$ in $C_\Gamma^*(M)$, so is $f \gcup_M g$ for any $g \colon V \to M$.
 		If $f$ is trivial, the co-orientation-reversing involution on $W$ defines one on $W \times V$ which restricts to the pullback.
 		Recall that the tangent bundle of the pullback is the pullback of tangent bundles, and the derivative is the pullback of derivatives, so, if the differential of $f$ has non-trivial kernel everywhere so will the derivative of any pullback with $f$.
 
@@ -138,10 +138,10 @@ In \cref{S: exterior chain products}, we define exterior products of chains and 
 
 
 \subsubsection{Transversality and products}\label{S: simple products}
-In this section we define a notion of transversality of geometric chains and cochains, which allows us to define (co)chain-level cup, cap, and intersection products.
+In this section we define a notion of transversality of geometric chains and cochains, which allows us to define (co)chain-level geometric cup, cap, and intersection products.
 
 We begin in \cref{D: cochain trans} with the naive case in which our (co)chains possess transverse representing pre(co)chains.
-We call such (co)chains \textbf{simply transverse} (see \cref{D: cochain trans}), and this is sufficient to define cup, cap, and intersection products via fiber products.
+We call such (co)chains \textbf{simply transverse} (see \cref{D: cochain trans}), and this is sufficient to define geometric cup, cap, and intersection products via fiber products.
 However, as we will discuss below, this definition is insufficient to obtain a product that behaves bilinearly.
 To obtain this property, we introduce the more general concept of compound transversality in \cref{D: multicup}.
 This allows for bilinear behavior of products of simply transverse (co)chains, although compound transversality itself does not seem to provide a satisfactory bilinear product.
@@ -166,14 +166,19 @@ We begin with simple transversality.
 
 \begin{definition}\label{D: cochain products}
 	Let $M$ be a manifold without boundary.
-	For $\uV, \uW \in C^*_{\Gamma}(M)$ simply transverse, we define the \textbf{cup product}\index{cup product|textbf}\index{geometric cochain!cup product} $\uV \uplus \uW \in C^*_\Gamma(M)$ to be the geometric cochain represented by the fiber product $V \times_M W$ for some simple transverse representation $(V,W)$ of $(\uV,\uW)$.
+	For $\uV, \uW \in C^*_{\Gamma}(M)$ simply transverse, we define the \textbf{geometric cup product}\index{cup product|textbf}\index{geometric cochain!cup product} $\uV \gcup \uW \in C^*_\Gamma(M)$ to be the geometric cochain represented by the fiber product $V \times_M W$ for some simple transverse representation $(V,W)$ of $(\uV,\uW)$.
 
-	Analogously, if $\uV \in C^*_{\Gamma}(M)$ and $\uW \in C_*^{\Gamma}(M)$ are simply transverse, we define the \textbf{cap product}\index{cap product|textbf}\index{geometric cochain!cap product}\index{geometric chain!cap product} $\uV \nplus \uW \in C_*^\Gamma(M)$ by $V \times_M W$ for some simple transverse representation $(V,W)$.
+	Analogously, if $\uV \in C^*_{\Gamma}(M)$ and $\uW \in C_*^{\Gamma}(M)$ are simply transverse, we define the \textbf{geometric cap product}\index{cap product|textbf}\index{geometric cochain!cap product}\index{geometric chain!cap product} $\uV \gcap \uW \in C_*^\Gamma(M)$ by $V \times_M W$ for some simple transverse representation $(V,W)$.
 
-	If $M$ is oriented and $\uV,\uW \in C_*^\Gamma(M)$ are simply transverse, we define the \textbf{intersection product}\index{intersection product|textbf}\index{geometric chain!intersection product} $\uV \bullet \uW \in C_*^\Gamma(M)$ by $V \times_M W$ for some simple transverse representation $(V,W)$.
+	If $M$ is oriented and $\uV,\uW \in C_*^\Gamma(M)$ are simply transverse, we define the \textbf{intersection product}\index{geometric intersection product|textbf}\index{geometric chain!intersection product} $\uV \bullet \uW \in C_*^\Gamma(M)$ by $V \times_M W$ for some simple transverse representation $(V,W)$.
 
 	In each context, the given product $V \times_M W$ is as defined in \cref{D: PC products}, as $V$ and $W$ are transverse by assumption.
 \end{definition}
+
+\begin{remark}
+	At the level of geometric chains and cochains, we explicitly call our operations geometric cup and cap products to distinguish them from the classical singular, simplicial, and cubical products that require some version of an Alexander-Whitney-type formula or other chain approximation to the diagonal.
+	That said, we will sometimes abbreviate to just ``cup product'' or ``cap product,'' especially when considering the induced products in (co)homology, where we will see that we obtain (co)homology products that are isomorphic to the standard ones.
+\end{remark}
 
 \begin{comment}
 	It will follow from \cref{T: multicup}, below, that these products are well defined, independent of the choices of representing chains and cochains.
@@ -185,7 +190,7 @@ The first main result of this section is that these products are well defined as
 This is not immediately clear, as a geometric (co)chain $\uV$ has in general an infinite number of representatives in $PC(M)$ that may or may not be transverse to any other given element of $PC(M)$; see \cref{E: bad transversality}.
 
 \begin{theorem}\label{T: cochain product}\index{cup product|textbf}\index{geometric cochain!cup product}\index{cap product|textbf}\index{geometric cochain!cap product}\index{geometric chain!cap product}\index{intersection product|textbf}\index{geometric chain!intersection product}\index{simple transverse representation}
-	Given simply transverse $\uV$ and $\uW$, the cup, cap, or intersection products of \cref{D: cochain products} are well defined, independent of choice of simple transverse representation.
+	Given simply transverse $\uV$ and $\uW$, the geometric cup, cap, or intersection products of \cref{D: cochain products} are well defined, independent of choice of simple transverse representation.
 \end{theorem}
 
 
@@ -195,7 +200,7 @@ Rather than prove this theorem here, we first provide some further discussion an
 \begin{comment}
 
 	\begin{proof}
-		For simplicity, we just give the proof for $\uplus$; the other arguments are identical.
+		For simplicity, we just give the proof for $\gcup$; the other arguments are identical.
 		We also write $V+W$ and $V-W$ rather than $V \sqcup W$ and $V\sqcup-W$ to make the following easier to read.
 
 		Let $\uV,\uW$ be simply transverse geometric cochains with simple transverse representation $(V, W)$ as in \cref{D: cochain trans}.
@@ -259,11 +264,11 @@ Rather than prove this theorem here, we first provide some further discussion an
 \end{comment}
 
 To motivate our next step, suppose now a geometric cochain $\uV$ is simply transverse to two other geometric cochains of the same degree, $\underline{W_1}$ and $\underline{W_2}$.
-This means we can form $\uV\uplus \underline{W_1}+\uV\uplus \underline{W_2}$, and we would like for this to equal $\uV\uplus (\underline{W_1} + \underline{W_2})$.
+This means we can form $\uV\gcup \underline{W_1}+\uV\gcup \underline{W_2}$, and we would like for this to equal $\uV\gcup (\underline{W_1} + \underline{W_2})$.
 The problem is that it is not apparent from the definitions whether or not $\uV$ is simply transverse to $\uW_1+\uW_2$, as the simple transversality of the pairs $(\uV,\underline{W_1})$ and $(\uV,\underline{W_2})$ might be realized by representatives $V_1,V_2, W_1,W_2 \in PC^*_\Gamma(M)$ with $\underline{V_1} = \underline{V_2}$ so that $V_1$ and $W_1$ are transverse as spaces mapping to $M$ and $V_2$ and $W_2$ are transverse as spaces mapping to $M$, but neither $V_1$ nor $V_2$ is transverse to $W_1 \sqcup W_2$.
 It is also not apparent how to find a $V_3$ representing $\uV$ that is transverse to both $W_1$ and $W_2$.
 The simplest solution would then seem to be to just define
-$\uV\uplus (\underline{W_1}+\underline{W_2})$ to be represented by $(V_1 \times_M W_1) \sqcup (V_2 \times_M W_2)$, so long as this is well defined.
+$\uV\gcup (\underline{W_1}+\underline{W_2})$ to be represented by $(V_1 \times_M W_1) \sqcup (V_2 \times_M W_2)$, so long as this is well defined.
 The next definition builds on this idea.
 
 \begin{comment}
@@ -274,7 +279,7 @@ The next definition builds on this idea.
 
 	\begin{proposition}\label{P: multicup}
 		Suppose $\sum_i \underline{W_i} = \sum_j \underline{W'_j} \in C_\Gamma^a(M)$ and that all $\underline{W_i}$ and $\underline{W_j'}$ are simply transverse to $\uV \in C_\Gamma^b(M)$.
-		Then $$\sum_i \uV \uplus \underline{W_i} = \sum_j \uV\uplus \underline{W'_j}.$$
+		Then $$\sum_i \uV \gcup \underline{W_i} = \sum_j \uV\gcup \underline{W'_j}.$$
 		Analogous statements hold with the sum in the first factor and for the cap and intersection products.
 	\end{proposition}
 
@@ -328,11 +333,11 @@ The next definition builds on this idea.
 \begin{definition}\label{D: multicup}
 	Let $M$ be a manifold without boundary.
 	Let $\uV, \uW \in C_\Gamma^*(M)$, and suppose $\uV$ and $\uW$ can be written as finite sums $\uV = \sum_i \underline{V_i} \in C_\Gamma^*(M)$ and $\uW = \sum_j \underline{W_j} \in C_\Gamma^*(M)$ such that each pair $(\underline{V_i},\underline{W_j})$ is simply transverse.
-	Then we say that $\uV$ and $\uW$ are \textbf{compound transverse}\index{transversality!compound} and define the cup product $\uV\uplus\uW$ as $$\uV\uplus\uW = \sum_{i,j} \underline{V_i}\uplus \underline{W_j},$$
+	Then we say that $\uV$ and $\uW$ are \textbf{compound transverse}\index{transversality!compound} and define the geometric cup product $\uV\gcup\uW$ as $$\uV\gcup\uW = \sum_{i,j} \underline{V_i}\gcup \underline{W_j},$$
 	where the cup products on the right are those of \cref{D: cochain products}.
 
-	We extend the definition of the cap and intersection products analogously.
-	In particular, for each simply transverse pair $(\underline{V_i},\underline{W_j})$ as above, there is a simple transverse representation $(V_{ij}, W_{ji})$, and the product $\uV\uplus \uW$, $\uV\nplus \uW$, or $\uV\bullet\uW$ is represented by $\sum_{ij}V_{ij} \times_M W_{ji}$.
+	We extend the definition of the geometric cap and intersection products analogously.
+	In particular, for each simply transverse pair $(\underline{V_i},\underline{W_j})$ as above, there is a simple transverse representation $(V_{ij}, W_{ji})$, and the product $\uV\gcup \uW$, $\uV\gcap \uW$, or $\uV\bullet\uW$ is represented by $\sum_{ij}V_{ij} \times_M W_{ji}$.
 \end{definition}
 
 
@@ -340,7 +345,7 @@ The next definition builds on this idea.
 	\begin{theorem}
 		Let $M$ be a manifold without boundary.
 		Suppose $\underline{V_1}, \underline{V_2} \in C_\Gamma^*(M)$ are both transverse to $\uW \in C_\Gamma^*(M)$.
-		Then $\underline{V_1 + V_2}$ is transverse to $\uW$ and $$\underline{V_1 + V_2} \uplus \uW = \underline{V_1} \uplus \uW + \underline{V_2} \uplus \uW.$$
+		Then $\underline{V_1 + V_2}$ is transverse to $\uW$ and $$\underline{V_1 + V_2} \gcup \uW = \underline{V_1} \gcup \uW + \underline{V_2} \gcup \uW.$$
 		The equivalent statements hold for the cap and intersection products and with the sum in the second variable.
 	\end{theorem}
 	\begin{proof}
@@ -361,7 +366,7 @@ The proof utilizes the essential decompositions of prechains and precochains dev
 	We provide the argument for the cup product, the other proofs being analogous.
 	Suppose $\uV = \sum_i \underline{V_i} = \sum_k \underline{V'_k}$ and $\uW = \sum_j \underline{W_j} = \sum_\ell \underline{W'_\ell}$.
 	Suppose the pairs $(\underline{V_i},\underline{W_j})$ and $(\underline{V'_k},\underline{W'_\ell})$ are simply transverse.
-	We must show that $\sum_{i,j} \underline{V_i}\uplus \underline{W_j} = \sum_{k,\ell} \underline{V'_k}\uplus \underline{W'_\ell}$.
+	We must show that $\sum_{i,j} \underline{V_i}\gcup \underline{W_j} = \sum_{k,\ell} \underline{V'_k}\gcup \underline{W'_\ell}$.
 	The assumptions mean that for each pair $(\underline{V_i},\underline{W_j})$, there are simple transverse representatives we can choose and call $(V_{ij}, W_{ji})$, and similarly for the primed versions.
 	Then we must show that $$\left(\bigsqcup_{i,j} V_{ij} \times_M W_{ji}\right) \sqcup \left(-\bigsqcup_{k,\ell} V'_{k\ell} \times_M W'_{\ell k}\right) \in Q^*(M).$$
 
@@ -431,7 +436,7 @@ The proof utilizes the essential decompositions of prechains and precochains dev
 	\begin{corollary}
 		Let $M$ be a manifold without boundary.
 		Suppose $\underline{V_1}, \underline{V_2} \in C_\Gamma^*(M)$ are both simply transverse to $\uW \in C_\Gamma^*(M)$.
-		Then $\underline{V_1 + V_2}$ is compound transverse to $\uW$ and $$\underline{V_1 + V_2} \uplus \uW = \underline{V_1} \uplus \uW + \underline{V_2} \uplus \uW.$$
+		Then $\underline{V_1 + V_2}$ is compound transverse to $\uW$ and $$\underline{V_1 + V_2} \gcup \uW = \underline{V_1} \gcup \uW + \underline{V_2} \gcup \uW.$$
 		The equivalent statements hold for the cap and intersection products and with the sum in the second variable.
 	\end{corollary}
 	\begin{proof}
@@ -439,12 +444,12 @@ The proof utilizes the essential decompositions of prechains and precochains dev
 	\end{proof}
 \end{comment}
 
-\cref{T: multicup} can be read to imply bilinear behavior of \textit{simply} transverse chains and cochains, although this is somewhat definitional: \cref{D: multicup} \textit{defines} $\uV \uplus (\underline{W_1} + \underline{W_2})$ as  $(\uV \uplus \underline{W_1}) + (\uV \uplus \underline{W_2})$, where the cup products on the right are those of \cref{D: cochain products}, and then \cref{T: multicup} tells us this is well defined.
+\cref{T: multicup} can be read to imply bilinear behavior of \textit{simply} transverse chains and cochains, although this is somewhat definitional: \cref{D: multicup} \textit{defines} $\uV \gcup (\underline{W_1} + \underline{W_2})$ as  $(\uV \gcup \underline{W_1}) + (\uV \gcup \underline{W_2})$, where the cup products on the right are those of \cref{D: cochain products}, and then \cref{T: multicup} tells us this is well defined.
 
 The conundrum is that compound transverse chains and cochains again do not necessarily behave bilinearly, for essentially the same reasons that simple transversality does not provide bilinear products without extending to a broader definition of transversality:
 The definition of compound transversality assumes fixed decompositions $\uV = \sum_i \underline{V_i}$ and $\uW = \sum_j \underline{W_j}$.
 But now suppose we have $\uV \in C_\Gamma^*(M)$ that is \textit{compound} transverse to both $\underline{W_1}, \underline{W_2} \in C_\Gamma^*(M)$.
-Again we would like $\uV \uplus (\underline{W_1} + \underline{W_2})  = (\uV \uplus \underline{W_1}) + (\uV + \underline{W_2})$, but $\uV \uplus \underline{W_1}$ and $\uV \uplus \underline{W_2}$ might be computed by the formula above using two different ways of writing $\uV$ as a sum, and \cref{T: multicup} does not cover this situation.
+Again we would like $\uV \gcup (\underline{W_1} + \underline{W_2})  = (\uV \gcup \underline{W_1}) + (\uV + \underline{W_2})$, but $\uV \gcup \underline{W_1}$ and $\uV \gcup \underline{W_2}$ might be computed by the formula above using two different ways of writing $\uV$ as a sum, and \cref{T: multicup} does not cover this situation.
 
 Conjecturally, we could mirror the preceding program by introducing an appropriate even broader notion of transversality, showing it is well defined, and then declaring it to provide a notion of bilinearity for products of compound transverse chains and cochains.
 Even more conjecturally, this process can be repeated to all levels of ``$n$-transversality'' (with $n=1$ being simple transversality, $n=2$ being compound transversality, etc.) to provide well defined ``level $n$ products'' that definitionally provide bilinearity at the preceding the level.
@@ -453,7 +458,7 @@ But we will not pursue this project here.
 \subsubsection{Exterior products}\label{S: exterior chain products}
 
 As a complement to \cref{S: simple products}, we observe in this section that the exterior products defined in \cref{S: exterior products} give rise to well-defined products for geometric chains and cochains.
-Unlike the cup, cap, and intersection products, these are fully defined, as the exterior products do not require any transversality assumptions.
+Unlike the geometric cup, cap, and intersection products, these are fully defined, as the exterior products do not require any transversality assumptions.
 
 \begin{definition}\label{D: exterior chain}\index{exterior product}\index{geometric cochain!exterior product}\index{geometric chain!exterior product}
 	Suppose $\uV \in C_*^{\Gamma}(M)$ and $\uW \in C_*^{\Gamma}(N)$ are represented by $V \in PC_*^{\Gamma}(M)$ and $W \in PC_*^{\Gamma}(N)$.
@@ -484,32 +489,32 @@ As is standard for singular homology and cohomology, we use the symbol $\times$ 
 
 \subsection{Properties of the chain and cochain products}\label{S: (co)chain properties}\index{cup product!properties|(}\index{cap product!properties|(}\index{intersection product!properties|(}\index{exterior product!properties|(}
 
-Now that we have defined cup, cap, intersection, and exterior products of geometric chains and cochains and shown that these products are well defined, at least when the necessary transversality and orientation conditions hold, they immediately inherit many of the properties demonstrated in \cref{S: orientations and co-orientations}.
+Now that we have defined geometric cup, cap, intersection, and exterior products of geometric chains and cochains and shown that these products are well defined, at least when the necessary transversality and orientation conditions hold, they immediately inherit many of the properties demonstrated in \cref{S: orientations and co-orientations}.
 We provide below some tables listing these properties and the locations of the previous results that support them.
 The references are typically to results that involve only transversality of a pair of prechains or precochains, but in the chain and cochain setting they generalize to the more general products of \cref{D: multicup} by applying them to each summand.
 
 For example, suppose $\uV, \uW \in C^*_\Gamma(M)$ are compound transverse.
 This means we can write $\uV = \sum_i \underline{V_i} \in C_\Gamma^*(M)$, $\uW = \sum_j \underline{W_j} \in C_\Gamma^*(M)$ with each pair $(\underline{V_i},\underline{W_j})$ simply transverse.
 And this means that there are representatives $V_{ij},W_{ji} \in PC_\Gamma^*(M)$ such that for all $i$ and $j$, we have $\underline{V_{ij}} = \underline{V_i}$, $\underline{W_{ji}} = \underline{W_j}$, and $V_{ij}$ transverse to $W_{ji}$.
-We then have $\uV\uplus \uW$ represented by
+We then have $\uV\gcup \uW$ represented by
 $\sum_{i,j} V_{ij} \times_M W_{ji}$.
 By \cref{P: graded comm}, we have
 $$\sum_{i,j} V_{ij} \times_M W_{ji} = \sum_{i,j} (-1)^{(m-v)(m-w)}W_{ji} \times_M V_{ij} = (-1)^{(m-v)(m-w)}\sum_{i,j} W_{ji} \times_M V_{ij},$$
-and this last expression represents $(-1)^{(m-v)(m-w)} \uW\uplus \uV$.
-So we obtain the cup product commutativity formula $$\uV\uplus\uW = (-1)^{(m-v)(m-w)}\uW\uplus\uV$$ for compound transverse cochains.
+and this last expression represents $(-1)^{(m-v)(m-w)} \uW\gcup \uV$.
+So we obtain the geometric cup product commutativity formula $$\uV\gcup\uW = (-1)^{(m-v)(m-w)}\uW\gcup\uV$$ for compound transverse cochains.
 
 The more complicated exceptions to this inheritance of properties from the pre(co)chain properties concern associativity and naturality, which we will address below in a separate section.
 
 In the tables that follow, we assume to hold all transversality required for each expression to be defined.
 For intersection products, we assume that the underlying manifold is oriented.
-Unless stated otherwise, our default notations for cup, cap, and intersection products will have manifolds with corners $V$ and $W$ mapping to a manifold without boundary $M$.
+Unless stated otherwise, our default notations for geometric cup, cap, and intersection products will have manifolds with corners $V$ and $W$ mapping to a manifold without boundary $M$.
 Our default notations for chain and cochain cross products will assume $V \to M$ and $W \to N$.
 We explain the further assumptions and notations prior to each table of formulas
 
 \subsubsection{Boundary formulas}\index{cup product!boundary formula}\index{cap product!boundary formula}\index{intersection product!boundary formula}\index{exterior product!boundary formulas}
 
 For our first table, with formulas involving boundaries, we also invoke the well-definedness of boundaries of geometric chains and cochains, see \cref{L: co/chains well defined}.
-The cup, cap, and intersection products require (simple or compound) transversality of $\uV$ and $\uW$; the exterior products have no transversality requirements.
+The geometric cup, cap, and intersection products require (simple or compound) transversality of $\uV$ and $\uW$; the exterior products have no transversality requirements.
 In the first line, we use that $\uV \times \uW = \uV \times_M \uW$, when $M$ is a point.
 
 \begin{center}
@@ -519,9 +524,9 @@ In the first line, we use that $\uV \times \uW = \uV \times_M \uW$, when $M$ is 
 		\hline
 		Cochain cross product&$\bd(\uV \times \uW) = (\bd \uV) \times \uW+ (-1)^{m-v}\uV \times \bd \uW$&\cref{P: boundary of exterior product}\\
 		\hline
-		Cup product&$\bd (\uV \uplus \uW) = (\bd \uV) \uplus \uW+ (-1)^{m-v} \uV \uplus \bd \uW$&\cref{leibniz}\\
+		Cup product&$\bd (\uV \gcup \uW) = (\bd \uV) \gcup \uW+ (-1)^{m-v} \uV \gcup \bd \uW$&\cref{leibniz}\\
 		\hline
-		Cap product&$\bd(\uV\nplus \uW) = (-1)^{v+w-m} (\bd \uV)\nplus \uW + \uV\nplus\bd \uW$&\cref{P: Leibniz cap}\\
+		Cap product&$\bd(\uV\gcap \uW) = (-1)^{v+w-m} (\bd \uV)\gcap \uW + \uV\gcap\bd \uW$&\cref{P: Leibniz cap}\\
 		\hline
 		Intersection product &$\bd (\uV \bullet \uW) = (\bd \uV) \bullet \uW + (-1)^{m-v}\uV \bullet \bd \uW$&\cref{P: oriented fiber boundary}\\
 		\hline
@@ -531,7 +536,7 @@ In the first line, we use that $\uV \times \uW = \uV \times_M \uW$, when $M$ is 
 \subsubsection{Commutativity formulas}\index{cup product!commutativity}\index{cap product!commutativity}\index{intersection product!commutativity}\index{exterior product!commutativity}
 
 For the commutativity properties listed below, $\tau$ is the transposition map $\tau \colon N \times M \to M \times N$.
-The cup and intersection products require transversality of $\uV$ and $\uW$; the exterior products have no transversality requirements.
+The geometric cup and intersection products require transversality of $\uV$ and $\uW$; the exterior products have no transversality requirements.
 In the first line, we again use that $\uV \times \uW = \uV \times_M \uW$, when $M$ is a point.
 
 \begin{center}
@@ -541,7 +546,7 @@ In the first line, we again use that $\uV \times \uW = \uV \times_M \uW$, when $
 		\hline
 		Cochain cross product&$\tau^*(\uV \times \uW) = (-1)^{(m-v)(n-w)}\uW \times \uV$&\cref{P: exterior commutativity}\\
 		\hline
-		Cup product&$\uV\uplus \uW = (-1)^{(m-v)(m-w)} \uW\uplus \uV$&\cref{P: graded comm}\\
+		Cup product&$\uV\gcup \uW = (-1)^{(m-v)(m-w)} \uW\gcup \uV$&\cref{P: graded comm}\\
 		\hline
 		Intersection product&$\uV\bullet \uW = (-1)^{(m-v)(m-w)}\uW\bullet \uV$&\cref{P: commute oriented fiber}\\
 		\hline
@@ -556,7 +561,7 @@ Similarly, $\uM$ represents the geometric chain or cochain determined by $\id_M 
 Technically, $M$ must be compact for $\id_M$ to represent a chain, but the corresponding formulas hold more broadly at the referenced locations and so these identities could be taken as statements involving a broader class of geometric chains.
 Note that, as a cochain, $\uM \in C^0_\Gamma(M)$, and \cref{P: projection pullbacks} shows that these behave like the singular cochain $1$.
 We also let $\pi_1 \colon M \times N \to M$ and $\pi_2 \colon N \times M \to M$ denote the projections.
-In the first formula for the cap product with $\uM$, $M$ is assumed oriented, and the first $\uV$ in the formula is represented by $V \to M$ as a cochain while the second $\uV$ in the formula is $V \to M$ as a chain with the induced orientation on $V$; see \cref{P: cap with identity M}.
+In the first formula for the geometric cap product with $\uM$, $M$ is assumed oriented, and the first $\uV$ in the formula is represented by $V \to M$ as a cochain while the second $\uV$ in the formula is $V \to M$ as a chain with the induced orientation on $V$; see \cref{P: cap with identity M}.
 In the second cap product formula, both instances of $\uV$ are as chains.
 As $\id_M$ is transverse to all other maps, the following hold for all $\uV$.
 
@@ -569,11 +574,11 @@ As $\id_M$ is transverse to all other maps, the following hold for all $\uV$.
 		\hline
 		Cochain cross product with $1$&\begin{tabular}{c}$\pi_1^*\uV = \uV \times \underline{N}$\\$\pi_2^*\uV = \underline{N} \times \uV$ \end{tabular} &\cref{P: projection pullbacks}\\
 		\hline
-		Cup product with $1$&$\uV\uplus\uM = \uM\uplus \uV = \uV$&\cref{C: cup with identity}\\
+		Cup product with $1$&$\uV\gcup\uM = \uM\gcup \uV = \uV$&\cref{C: cup with identity}\\
 		\hline
-		Cap product with $\underline M$&$\uV\nplus \uM = \uV$ &\cref{P: cap with identity M}\\
+		Cap product with $\underline M$&$\uV\gcap \uM = \uV$ &\cref{P: cap with identity M}\\
 		\hline
-		Cap with product with 1&$\uM\nplus \uV = \uV$&\cref{P: cap with 1}\\
+		Cap with product with 1&$\uM\gcap \uV = \uV$&\cref{P: cap with 1}\\
 		\hline
 		Intersection product with $\uM$ &$\uM\bullet \uV = \uV\bullet \uM = \uV$&\cref{P: oriented fiber product basic properties}\\
 		\hline
@@ -599,25 +604,25 @@ The next three require that $\uV$ be transverse to $\uW$ and that $\underline{X}
 \begin{center}\index{cup product!is diagonal pullback of exterior product}\index{exterior product!is cup product of pullback}
 	\begin{tabular}{|l|c|l|}
 		\hline
-		Cup from cross& $\uV\uplus \uW = \diag^*(\uV \times \uW)$&\ref{P: cross to cup}	\\
+		Cup from cross& $\uV\gcup \uW = \diag^*(\uV \times \uW)$&\ref{P: cross to cup}	\\
 		\hline
-		Cross from cup&$\uV \times \underline{X} = \pi_M^*(\uV)\uplus\pi_N^*(\underline{X})$& \ref{C: cross is cup}	\\
+		Cross from cup&$\uV \times \underline{X} = \pi_M^*(\uV)\gcup\pi_N^*(\underline{X})$& \ref{C: cross is cup}	\\
 		\hline
-		Cup of crosses&$(\uV \times \underline{X})\uplus (\uW \times \underline{Y}) = (-1)^{(m-w)(n-x)} (\uV\uplus \uW) \times (\underline{X}\uplus \underline{Y})$ &	\ref{C: criss cross}\\
+		Cup of crosses&$(\uV \times \underline{X})\gcup (\uW \times \underline{Y}) = (-1)^{(m-w)(n-x)} (\uV\gcup \uW) \times (\underline{X}\gcup \underline{Y})$ &	\ref{C: criss cross}\\
 		\hline
-		Cap of crosses &$(\uV \times \underline{X})\nplus (\uW \times \underline{Y}) = (-1)^{(x+y-n)(m-v)} (\uV \nplus \uW) \times (\underline{X}\nplus \underline{Y})$ & \ref{P: cap cross}\\
+		Cap of crosses &$(\uV \times \underline{X})\gcap (\uW \times \underline{Y}) = (-1)^{(x+y-n)(m-v)} (\uV \gcap \uW) \times (\underline{X}\gcap \underline{Y})$ & \ref{P: cap cross}\\
 		\hline
 		Intersect. of crosses &$(\uV \times \underline{X})\bullet (\uW \times \underline{Y}) = (-1)^{(m-w)(n-x)}(\uV\bullet \uW) \times (\underline{X}\bullet \underline{Y})$&\ref{P: oriented interchange}\\
 		\hline
-		Cup and intersect. &$(\uV\uplus \uW)\nplus \uM = (-1)^{(m-v)(m-w)}(\uV\nplus \uM)\bullet(\uW\nplus \uM)$&\ref{P: compare cup and intersection orientations}\\
+		Cup and intersect. &$(\uV\gcup \uW)\gcap \uM = (-1)^{(m-v)(m-w)}(\uV\gcap \uM)\bullet(\uW\gcap \uM)$&\ref{P: compare cup and intersection orientations}\\
 		\hline
 	\end{tabular}
 \end{center}
 
 \subsubsection{Immersion formulas}\index{cup product!of immersions}\index{cap product!of immersions}\index{intersection product!of immersions}\index{exterior product!of immersions}
 
-While geometric chains and cochains do not have unique representatives by prechains and precochains, we recall that if the two terms can be represented by transverse embeddings, then the cup, cap, and intersection products are represented by their intersection and we have simple formulas for the orientations or co-orientations; see \cref{P: normal pullback,P: cap of immersions,P: orient intersection}, respectively.
-For cap and intersection products, the special cases where the (co)chains have complementary dimensions are further specified in \cref{C: complementary cap,C: orient complementary intersection}.
+While geometric chains and cochains do not have unique representatives by prechains and precochains, we recall that if the two terms can be represented by transverse embeddings, then the geometric cup, cap, and intersection products are represented by their intersection and we have simple formulas for the orientations or co-orientations; see \cref{P: normal pullback,P: cap of immersions,P: orient intersection}, respectively.
+For geometric cap and intersection products, the special cases where the (co)chains have complementary dimensions are further specified in \cref{C: complementary cap,C: orient complementary intersection}.
 
 \subsubsection{Naturality and associativity formulas}
 
@@ -628,20 +633,20 @@ If we limited ourselves to simple transversality, then we would be able to invok
 
 If we want to work with compound transversality, the situation quickly becomes much more complicated.
 For example, if $\uV$ and $\uW$ are compound transverse, then by definition we can write finite sums $\uV = \sum_i \underline{V_i}$ and $\uW = \sum_j \underline{W_j}$ and then find transverse representatives $V_{ij}$ and $W_{ji}$ of $\underline{V_i}$ and $\underline{W_j}$.
-Then $\uV\uplus \uW$ is represented by $\sum_{ij}V_{ij} \times_M W_{ji}.$
-Now suppose $Z$ is compound transverse to $\uV\uplus \uW$.
-Then there must be similar decompositions of $Z$ and $\uV\uplus \uW$ into simply transverse pairs, but it is not clear that this condition can necessarily be written in terms of the $V_{ij}$ and $W_{ji}$ so that we can then take advantage of \cref{C: fiber assoc}.
-So, rather than attempt to pursue the most general case, we will impose some extra restrictions in what follows so that we can utilize \cref{C: fiber assoc} and its analogues for the intersection product and for the cap product with a cup product.
+Then $\uV\gcup \uW$ is represented by $\sum_{ij}V_{ij} \times_M W_{ji}.$
+Now suppose $Z$ is compound transverse to $\uV\gcup \uW$.
+Then there must be similar decompositions of $Z$ and $\uV\gcup \uW$ into simply transverse pairs, but it is not clear that this condition can necessarily be written in terms of the $V_{ij}$ and $W_{ji}$ so that we can then take advantage of \cref{C: fiber assoc}.
+So, rather than attempt to pursue the most general case, we will impose some extra restrictions in what follows so that we can utilize \cref{C: fiber assoc} and its analogues for the intersection product and for the geometric cap product with a geometric cup product.
 These assumptions can be simplified if we only wish to consider simple transversality.
 
-Similar concerns arise for our naturality formulas, as, for example, pulling back a cup product by a map $h$ requires that $h$ be transverse to the cup product, so we again have an interaction of three maps, leading to similar issues.
+Similar concerns arise for our naturality formulas, as, for example, pulling back a geometric cup product by a map $h$ requires that $h$ be transverse to the cup product, so we again have an interaction of three maps, leading to similar issues.
 
 \textbf{Naturality.}\index{cup product!naturality}\index{cap product!naturality}\index{intersection product!naturality}\index{exterior product!naturality}
-As noted above, naturality of cup and cap products requires some extra care to ensure not just that chains and cochains are appropriately transverse but that there are also the appropriate transversalities with respect to the maps we pull back by.
+As noted above, naturality of geometric cup and cap products requires some extra care to ensure not just that chains and cochains are appropriately transverse but that there are also the appropriate transversalities with respect to the maps we pull back by.
 This requires a good number of further assumptions; see \cref{R: multiproducts,P: 3 out of 4 trans}.
 
 So suppose first $h \colon N \to M$ is a map of manifolds without boundaries and that $\uV,\uW \in C^*_{\Gamma}(M)$.
-For naturality of cup products we will assume not just that $\uV$ and $\uW$ are compound transverse, but we also require decompositions into finite sums $\uV = \sum_i \underline{V_i}$, $\uW = \sum_j \underline{W_j}$ such that each pair $(\underline{V_i},\underline{W_j})$ has representatives $V_{ij}$ and $W_{ji}$ such that:
+For naturality of geometric cup products we will assume not just that $\uV$ and $\uW$ are compound transverse, but we also require decompositions into finite sums $\uV = \sum_i \underline{V_i}$, $\uW = \sum_j \underline{W_j}$ such that each pair $(\underline{V_i},\underline{W_j})$ has representatives $V_{ij}$ and $W_{ji}$ such that:
 \begin{itemize}
 	\item $V_{ij}$ and $W_{ji}$ are transverse and
 	\item $V_{ij}$, $W_{ji}$, and $V_{ij} \times_M W_{ji}$ are all transverse to $h$.
@@ -664,15 +669,15 @@ With these assumptions, we have the following formulas.
 		\hline
 		Cochain cross product&$(h \times k)^*(\uV \times \uW) = h^*(\uV) \times k^*(\uW)$ &\cref{P: natural exterior}\\
 		\hline
-		Cup product &$h^*(\uV\uplus \uW) = h^*(\uV) \uplus h^*(\uW)$&\cref{C: fiber natural pullback}\\
+		Cup product &$h^*(\uV\gcup \uW) = h^*(\uV) \gcup h^*(\uW)$&\cref{C: fiber natural pullback}\\
 		\hline
-		Cap product &$\uV \nplus h(\uW) = h(h^*(\uV)\nplus \uW)$&\cref{P: natural cap}\\
+		Cap product &$\uV \gcap h(\uW) = h(h^*(\uV)\gcap \uW)$&\cref{P: natural cap}\\
 		\hline
 	\end{tabular}
 \end{center}
 
 \medskip\noindent\textbf{Associativity.}\index{cup product!associativity}\index{cap product!associativity}\index{intersection product!associativity}\index{exterior product!associativity}
-For the associativity formulas we add a manifold with corners $X$ either mapping to $M$ for the cup, cap, and intersection products or to a third target manifold $Q$ for the cross products.
+For the associativity formulas we add a manifold with corners $X$ either mapping to $M$ for the geometric cup, cap, and intersection products or to a third target manifold $Q$ for the cross products.
 Once again, there are no special requirements for the exterior products in the first two formulas below.
 For the other associativity formulas, while this might not encompass the most general possibility, in order to ensure associativity in a compound transversality setting, we assume decompositions into finite sums $\uV = \sum_i \underline{V_i}$, $\uW = \sum_j \underline{W_j}$, and $\underline{X} = \sum_k \underline{X_k}$ such that for each triple $(\underline{V_i},\underline{W_j}, \underline{X_k})$ there are representatives $V_{i,jk}$, $W_{j,ik}$, and $X_{k,ij}$ such that the following pairs are transverse: $(V_{i,jk}, W_{j,ik})$, $(W_{j,ik},X_{k,ij})$, $(V_{i,jk} \times_M W_{j,ik},X_{k,ij})$, and $(V_{i,jk}, W_{j,ik} \times_M X_{k,ij})$.
 These assumptions will allow us to invoke \cref{C: fiber assoc,P: OC mixed associativity,P: oriented fiber mixed associativity}.
@@ -687,12 +692,12 @@ We leave the reader to formulate associativity for products of larger collection
 		\hline
 		Cochain cross product& $(\uV \times \uW) \times \uX = \uV \times (\uW \times \uX)$&\cref{P: exterior associativity}\\
 		\hline
-		Cup product &$(\uV\uplus \uW)\uplus\uX = \uV\uplus(\uW\uplus X)$&\cref{C: fiber assoc} \\
+		Cup product &$(\uV\gcup \uW)\gcup\uX = \uV\gcup(\uW\gcup X)$&\cref{C: fiber assoc} \\
 		\hline
-		Cup/cap & $(\uV \uplus \uW)\nplus \uX = \uV\nplus(\uW\nplus\uX)$& \cref{P: OC mixed associativity}\\
+		Cup/cap & $(\uV \gcup \uW)\gcap \uX = \uV\gcap(\uW\gcap\uX)$& \cref{P: OC mixed associativity}\\
 		\hline
 		Cap/intersection &
-		$ (\uV \nplus \uW) \bullet \uX = (-1)^{(m-v)(m-x)}\uV \nplus (\uW \bullet \uX)$ &\cref{C: cap/intersect}\\
+		$ (\uV \gcap \uW) \bullet \uX = (-1)^{(m-v)(m-x)}\uV \gcap (\uW \bullet \uX)$ &\cref{C: cap/intersect}\\
 		\hline
 		Intersection product &
 		$(\uV\bullet\uW)\bullet\uX = \uV\bullet(\uW\bullet \uX)$&\cref{P: oriented fiber mixed associativity} and following\\
@@ -706,17 +711,17 @@ We note that with our assumptions, these triple products exhibit a form of linea
 
 \subsection{Homology and cohomology products}\label{S: homology products}
 
-In this section we observe that the partially-defined cup, cap, and intersection products of geometric chains and cochains give rise to fully-defined products of geometric homology and cohomology classes.
+In this section we observe that the partially-defined geometric cup, cap, and intersection products of geometric chains and cochains give rise to fully-defined products of geometric homology and cohomology classes.
 Similarly, we obtain external homology and cohomology products, although this is more evident as external products are already fully defined for geometric chains and cochains.
 
 \begin{theorem}\label{T: (co)homology products}\index{cup product|textbf}\index{geometric cohomology!cup product}\index{cap product|textbf}\index{geometric cohomology!cap product}\index{geometric cohomology!cap product}\index{intersection product|textbf}\index{geometric homology!intersection product}\index{simple transverse representation}
 	Let $M$ and $N$ be manifolds without boundary.
-	The chain cross product, cochain cross product, cup product, cap product, and, if $M$ is oriented, intersection product induce fully-defined bilinear maps
+	The chain cross product, cochain cross product, geometric cup product, geometric cap product, and, if $M$ is oriented, geometric intersection product induce fully-defined bilinear maps
 	\begin{align*}
 		\times \colon & H^\Gamma_*(M) \otimes H^\Gamma_*(N) \to H^\Gamma_*(M \times N)\\
 		\times \colon & H_\Gamma^*(M) \otimes H_\Gamma^*(N) \to H_\Gamma^*(M \times N)\\
-		\uplus \colon & H_\Gamma^*(M) \otimes H_\Gamma^*(M) \to H_\Gamma^*(M)\\
-		\nplus \colon & H_\Gamma^*(M) \otimes H^\Gamma_*(M) \to H^\Gamma_*(M)\\
+		\gcup \colon & H_\Gamma^*(M) \otimes H_\Gamma^*(M) \to H_\Gamma^*(M)\\
+		\gcap \colon & H_\Gamma^*(M) \otimes H^\Gamma_*(M) \to H^\Gamma_*(M)\\
 		\bullet \colon & H^\Gamma_*(M) \otimes H^\Gamma_*(M) \to H^\Gamma_*(M).\\
 	\end{align*}
 \end{theorem}
@@ -738,7 +743,7 @@ We therefore have the following immediate consequence.
 
 
 One particular consequence of \cref{T: coho product properties} is that, by the first ``mixed'' property in \cref{S: mixed formulas}, the cup product in cohomology is the composition of the exterior product and the pullback by the diagonal map, as for singular cohomology.
-While we could have taken this as the definition of the cohomology cup product and thus avoided some effort below in showing that the cohomology cup product as coming from the cochain cup product is well defined, it would not have been clear that we can always find transverse representatives $\uV$ and $\uW$ for two cohomology classes and so represent their cohomology cup product by the cochain cup product $\uV \uplus \uW$.
+While we could have taken this as the definition of the cohomology cup product and thus avoided some effort below in showing that the cohomology cup product as coming from the geometric cochain cup product is well defined, it would not have been clear that we can always find transverse representatives $\uV$ and $\uW$ for two cohomology classes and so represent their cohomology cup product by the geometric cochain cup product $\uV \gcup \uW$.
 Consequently, in what follows we show that the cohomology cup product is well defined ``the hard way,'' but obtain several valuable results in their own right along the way.
 
 In particular, to prove \cref{T: (co)homology products}, we will use the following important theorem.
@@ -1200,10 +1205,10 @@ In this case, $C^*_{\Gamma \pf F}(M) = C^*_{\Gamma \pf X}(M)$ as defined in \cre
 \end{proof}
 
 \begin{remark}
-	While $C^*_{\Gamma \pf f}(N)$ is a subcomplex, it is not closed under taking cup products, even when they are well defined.
+	While $C^*_{\Gamma \pf f}(N)$ is a subcomplex, it is not closed under taking geometric cup products, even when they are well defined.
 	As an example, let $f \colon M \to N$ be the inclusion of the $x$-axis into the plane $\R^2$.
 	Let $V$ be represented by an embedding of $\R$ into $\R^2$ as the line $y = x$, and let $W$ similarly correspond to $y = -x$, with any co-orientations.
-	Then $\uV \uplus \uW$ is represented by the embedding of the origin into $\R^2$, but this is not transverse to $f$, even though both $V$ and $W$ are transverse to $f$.
+	Then $\uV \gcup \uW$ is represented by the embedding of the origin into $\R^2$, but this is not transverse to $f$, even though both $V$ and $W$ are transverse to $f$.
 	For more general constructions that address this issue, see \cite{GBF47}.
 \end{remark}
 
@@ -1235,8 +1240,8 @@ It says that, in the case at hand, the cohomology map of \cref{D: cohomology pul
 %\greg{Should this section go here?}
 Using similar arguments to those in \cref{S: product pullbacks}, we consider a partially-defined Kronecker-type evaluation $C^*_\Gamma(M) \to \Hom(C_*^\Gamma(M),\Z)$.
 
-The partially-defined cap product yields a partially-defined pairing
-$$C^i_\Gamma(M) \times C_i^\Gamma(M) \xr{\nplus} C_0^\Gamma(M) \xr{\aug}\Z,$$
+The partially-defined geometric cap product yields a partially-defined pairing
+$$C^i_\Gamma(M) \times C_i^\Gamma(M) \xr{\gcap} C_0^\Gamma(M) \xr{\aug}\Z,$$
 where $\aug \colon C_0^\Gamma(M) \to \Z$ is the augmentation map of \cref{D: aug}.
 We consider here the extent to which this pairing corresponds to a map $C^i_\Gamma(M) \to \Hom(C_i^\Gamma(M),\Z)$.
 This situation is closely related to the preceding discussion of pullbacks.
@@ -1247,14 +1252,14 @@ This situation is closely related to the preceding discussion of pullbacks.
 \end{definition}
 
 \begin{proposition}\label{P: chain kronecker}
-	Given a geometric cochain $\uV \in C^i_\Gamma(M)$, the map $\aug(\uV\nplus -):C_i^{\Gamma \pf \uV}(M) \to \Z$ is a well-defined homomorphism.
+	Given a geometric cochain $\uV \in C^i_\Gamma(M)$, the map $\aug(\uV\gcap -):C_i^{\Gamma \pf \uV}(M) \to \Z$ is a well-defined homomorphism.
 \end{proposition}
 
 \begin{proof}
-	We first observe that $\uV\nplus -$ is defined on all elements of $C_i^{\Gamma \pf \uV}(M)$.
-	If $\uW \in C_i^\Gamma(M)$ can be written as a sum $\uW = \sum \underline{W_i}$ with each $\underline{W_i}$ simply transverse to $\uV$, then $\uV\nplus \uW$ is well defined as $\sum \uV\nplus \underline{W_i}$ by \cref{T: multicup}.
-	The element $0 \in C_i^\Gamma(M)$, as represented by the empty map, is simply transverse to $\uV$ with $\uV\nplus 0 = 0$, and if $\uW$ is transverse to $\uV$ then so is $-\uW$.
-	\cref{D: multicup,T: multicup} imply that $\uV \nplus -$ is a homomorphism.
+	We first observe that $\uV\gcap -$ is defined on all elements of $C_i^{\Gamma \pf \uV}(M)$.
+	If $\uW \in C_i^\Gamma(M)$ can be written as a sum $\uW = \sum \underline{W_i}$ with each $\underline{W_i}$ simply transverse to $\uV$, then $\uV\gcap \uW$ is well defined as $\sum \uV\gcap \underline{W_i}$ by \cref{T: multicup}.
+	The element $0 \in C_i^\Gamma(M)$, as represented by the empty map, is simply transverse to $\uV$ with $\uV\gcap 0 = 0$, and if $\uW$ is transverse to $\uV$ then so is $-\uW$.
+	\cref{D: multicup,T: multicup} imply that $\uV \gcap -$ is a homomorphism.
 	We know that $\aug$ is a homomorphism, so the proposition follows.
 \end{proof}
 
@@ -1262,7 +1267,7 @@ So given $\uV \in C^i_\Gamma(M)$, we obtain an element of $\Hom\left(C_i^{\Gamma
 
 \begin{comment}
 \cref{P: chain kronecker} can be extended in various ways to include coefficients.
-For example, given an abelian group $G$, then tensoring with $G$ gives a homomorphism $C_i^{\Gamma \pf \uV}(M;G) \to G$, or, given $g \in G$ we can take $\uW \in C_i^{\Gamma \pf \uV}(M)$ to $\aug(\uV \nplus \uW)\otimes g$.
+For example, given an abelian group $G$, then tensoring with $G$ gives a homomorphism $C_i^{\Gamma \pf \uV}(M;G) \to G$, or, given $g \in G$ we can take $\uW \in C_i^{\Gamma \pf \uV}(M)$ to $\aug(\uV \gcap \uW)\otimes g$.
 If $R$ is a commutative ring, we can make both of these extensions.
 \end{comment}
 
@@ -1291,7 +1296,7 @@ If $R$ is a commutative ring, we can make both of these extensions.
 \end{comment}
 
 Descending to homology and cohomology, when applying the cap product to cohomology and homology classes of the same degree, we can compose with the augmentation map $\aug \colon H_0^\Gamma(M) \to \Z$ of \cref{D: aug} to obtain a bilinear Kronecker pairing\index{Kronecker pairing!of (co)homology}
-$$H^i_\Gamma(M) \otimes H_i^\Gamma(M) \xr{\nplus} H_0^\Gamma(M) \to \Z.$$
+$$H^i_\Gamma(M) \otimes H_i^\Gamma(M) \xr{\gcap} H_0^\Gamma(M) \to \Z.$$
 Taking the adjunct then provides a map
 $$\alpha: H^i_\Gamma(M) \to \Hom(H_i^\Gamma(M),\Z).$$
 Tracing through the definitions, this maps acts by counting the intersection number between a geometric chain and a geometric cochain in the sense of \cref{D: intersection number}.
@@ -1349,7 +1354,7 @@ When $H^i_\Gamma(M)$ is finitely generated, the Kronecker map $\alpha$ of the pr
 
 \subsection{The geometric cup product is the usual cup product}\label{S: usual cup}
 
-In this section we show that the geometric cup product agrees with the singular cup product in the sense that there is a natural ring isomorphism between singular cohomology $H^*(-)$ with the usual cup product and geometric cohomology $H^*_\Gamma(-)$ with the cup product $\uplus$.
+In this section we show that the geometric cup product agrees with the singular cup product in the sense that there is a natural ring isomorphism between singular cohomology $H^*(-)$ with the usual cup product and geometric cohomology $H^*_\Gamma(-)$ with the cup product $\gcup$.
 
 \begin{theorem}\label{T: intersection is cup product}\index{geometric cohomology!cup product!is singular cup product}
 	On the category of smooth manifolds without boundary and continuous maps, there are natural isomorphisms of functors $\Phi_p \colon H^p(-) \to H^p_\Gamma(-)$, $p \geq 0$, from singular cohomology to geometric cohomology that are also compatible with cup products.
@@ -1358,7 +1363,7 @@ In this section we show that the geometric cup product agrees with the singular 
 	\begin{tikzcd}
 		H^p(M) \otimes H^q(M) \arrow{r}{\smile} \arrow{d}{\Phi_p \otimes \Phi_q} &
 		H^{p+q}(M) \arrow{d}{\Phi_{p+q}} \\
-		H^p_\Gamma(M) \otimes H^q_\Gamma(M) \arrow{r}{\uplus} & H^{p+q}_\Gamma(M).
+		H^p_\Gamma(M) \otimes H^q_\Gamma(M) \arrow{r}{\gcup} & H^{p+q}_\Gamma(M).
 	\end{tikzcd}
 	\]
 \end{theorem}
@@ -1545,7 +1550,7 @@ We can now apply \cref{L: connecting signs,C: sphere product} to prove \cref{T: 
 	For each $M$, we can now define pairings $\star$ on $H^p(-) \otimes H^q(-) \to H^{p+q}(-)$ by the composition
 	\[
 	H^p(M) \otimes H^q(M) \xr{\Phi_p \otimes \Phi_q}
-	H^p_\Gamma(M) \otimes H^q_\Gamma(M) \xr{\uplus}
+	H^p_\Gamma(M) \otimes H^q_\Gamma(M) \xr{\gcup}
 	H^{p+q}_\Gamma(M) \xr{\Phi_{p+q}^{-1}}
 	H^{p+q}(M).
 	\]
@@ -1571,23 +1576,23 @@ We can now apply \cref{L: connecting signs,C: sphere product} to prove \cref{T: 
 	So for $\alpha \in H^p(M)$, we have
 	\begin{align*}
 		\lambda \star \alpha
-		& = \Phi_p^{-1}(\lambda\uM \uplus \Phi_p(\alpha)) \\
+		& = \Phi_p^{-1}(\lambda\uM \gcup \Phi_p(\alpha)) \\
 		& = \Phi_p^{-1}(\lambda\Phi_p(\alpha)) \\
 		& = \lambda\alpha,
 	\end{align*}
-	using the unital property of $\uplus$ --- see \cref{S: (co)chain properties}.
+	using the unital property of $\gcup$ --- see \cref{S: (co)chain properties}.
 	The same argument holds for $\alpha\star \lambda$.
 	If $M$ has multiple components, then these properties clearly hold component-wise, as needed.
 
 	To apply \cref{P: Kreck-Singhof pairing}, it remains to show that $\pi_1^*(s_p) \star \pi_2^*(s_q) = s_p \times s_q$ for all $p,q\geq 1$.
 	For this, we have
 	\begin{align*}
-		\pi_1^*(s_p) \star \pi_2^*(s_q)& = \Phi_{p+q}^{-1}(\Phi_p(\pi_1^*(s_p))\uplus\Phi_q(\pi_2^*(s_q)))&\text{by definition of $\star$}\\
-		& = \Phi_{p+q}^{-1}(\pi_1^*\Phi_p(s_p)\uplus\pi_2^*\Phi_q(s_q))&\text{by naturality of the $\Phi$}\\
-		& = \Phi_{p+q}^{-1}(\pi_1^*(s_p^\Gamma)\uplus\pi_2^*(s_q^\Gamma))&\text{by \cref{L: connecting signs}}\\
-		& = \Phi_{p+q}^{-1}((s_p^\Gamma \times \underline{S^q})\uplus(\underline{S^p} \times s_q^\Gamma))&\text{by Prop.
+		\pi_1^*(s_p) \star \pi_2^*(s_q)& = \Phi_{p+q}^{-1}(\Phi_p(\pi_1^*(s_p))\gcup\Phi_q(\pi_2^*(s_q)))&\text{by definition of $\star$}\\
+		& = \Phi_{p+q}^{-1}(\pi_1^*\Phi_p(s_p)\gcup\pi_2^*\Phi_q(s_q))&\text{by naturality of the $\Phi$}\\
+		& = \Phi_{p+q}^{-1}(\pi_1^*(s_p^\Gamma)\gcup\pi_2^*(s_q^\Gamma))&\text{by \cref{L: connecting signs}}\\
+		& = \Phi_{p+q}^{-1}((s_p^\Gamma \times \underline{S^q})\gcup(\underline{S^p} \times s_q^\Gamma))&\text{by Prop.
 			\ref{P: projection pullbacks}}\\
-		& = \Phi_{p+q}^{-1}((s_p^\Gamma\uplus \underline{S^p})\times( \underline{S^q}\uplus s_q^\Gamma))&\text{by Cor.
+		& = \Phi_{p+q}^{-1}((s_p^\Gamma\gcup \underline{S^p})\times( \underline{S^q}\gcup s_q^\Gamma))&\text{by Cor.
 			\ref{C: criss cross} }\\
 		& = \Phi_{p+q}^{-1}(s_p^\Gamma \times s_q^\Gamma)&\text{by Cor.
 			\ref{C: cup with identity}}\\
@@ -1647,7 +1652,7 @@ We now turn to cohomology.
 We will provide two proofs of the cohomology K\"unneth Theorem, one using our maps $\Phi$ from the Kreck-Singhof argument of \cref{T: intersection is cup product} and one using our intersection maps $\mc I$ in the cubical setting of \cref{S: intersection map}.
 
 For the first, recall that for $\uV \in H^*_\Gamma(M)$ and $\uW \in H^*_\Gamma(N)$ we have the relation
-$\uV \times \uW = \pi_M^*(\uV)\uplus\pi_N^*(\uW)$, which follows from \cref{C: cross is cup}, while the same relation is well known to hold in singular cohomology \cite[Corollary 5.6.14]{Span81}.
+$\uV \times \uW = \pi_M^*(\uV)\gcup\pi_N^*(\uW)$, which follows from \cref{C: cross is cup}, while the same relation is well known to hold in singular cohomology \cite[Corollary 5.6.14]{Span81}.
 So the following is immediate from the naturality of our comparison maps $\Phi$ and \cref{T: intersection is cup product}
 
 \begin{proposition}\label{P: cross product is cross product}\index{geometric cohomology!exterior product!is singular cohomology exterior product}
@@ -2155,19 +2160,19 @@ In the following discussion, for clarity we will use notation such as $\uV$ for 
 
 In this section we will also write $1_n$ for the image of $1 \in \Z$ in $\Z_n$ and $1_\Q$ for the image in $\Q$.
 
-To define the cup product $H^*_\Gamma(M;R) \otimes H^*_\Gamma(M;R) \xr{\uplus} H^*_\Gamma(M;R)$ when $R=\Z_n$, we recall that $C^*_\Gamma(M)$ is flat by \cref{L: flat} and tensor it with the short exact sequence $$0 \to \Z \xr{\times n} \Z \to \Z_n \to 0.$$
+To define the cup product $H^*_\Gamma(M;R) \otimes H^*_\Gamma(M;R) \xr{\gcup} H^*_\Gamma(M;R)$ when $R=\Z_n$, we recall that $C^*_\Gamma(M)$ is flat by \cref{L: flat} and tensor it with the short exact sequence $$0 \to \Z \xr{\times n} \Z \to \Z_n \to 0.$$
 We then see that every element in $C^*_\Gamma(M;\Z_n)$ can be written as $\uV \otimes 1_n$ for some $\uV \in C^*_\Gamma(M)$, and $\uV$ is unique modulo cochains of the form $n \cdot \underline{Y}$.
 When useful, we can also write $\uV \in C^*_\Gamma(M) = C^*_\Gamma(M)\otimes \Z$ as $\uV \otimes 1$.
-Now if $[\uV \otimes 1_n], [\uW \otimes 1_n] \in H^*_\Gamma(M;\Z_n)$ and our representing cochains $\uV$ and $\uW$ are simply transverse, we define $[\uV \otimes 1_n] \uplus [\uW \otimes 1_n]$ to be represented by $(\uV \uplus \uW) \otimes 1_n \in C^*_\Gamma(M;\Z_n)$.
+Now if $[\uV \otimes 1_n], [\uW \otimes 1_n] \in H^*_\Gamma(M;\Z_n)$ and our representing cochains $\uV$ and $\uW$ are simply transverse, we define $[\uV \otimes 1_n] \gcup [\uW \otimes 1_n]$ to be represented by $(\uV \gcup \uW) \otimes 1_n \in C^*_\Gamma(M;\Z_n)$.
 
 When $R=\Q$, we observe that for every element of $C^*_\Gamma(M;\Q) = C^*_\Gamma(M) \otimes \Q$, there is a $d \in \Z_+$ such that the element can be written as $\uV \otimes \frac{1}{d}$.
 Of course $d$ is not unique and we have, for example, $\uV \otimes \frac{1}{d} = n\uV \otimes \frac{1}{nd}$ for $n \in \Z_+$.
 If $\left[\uV \otimes \frac{1}{d}
 \right]$ and $\left[\uV \otimes \frac{1}{e}
-\right]\in H^*(M;\Q)$ with $\uV$ and $\uW$ simply transverse, we take their cup product to be $\left[(\uV \uplus \uW) \otimes \frac{1}{de} \right]$.
+\right]\in H^*(M;\Q)$ with $\uV$ and $\uW$ simply transverse, we take their cup product to be $\left[(\uV \gcup \uW) \otimes \frac{1}{de} \right]$.
 We observe that, as $C^*_\Gamma(M)$ is flat and $\Z \xr{\frac{1}{d}} \Q$ is injective for any $d$, the element $\uV \otimes \frac{1}{d}$ is $0$ in $C^*_\Gamma(M;\Q)$ if and only if $\uV = 0$ in $C^*_\Gamma(M)$.
 
-In either case, letting $r$ stand for $1_n$ or $\frac{1}{d}$ and $s$ stand for $1_n$ or $\frac{1}{e}$, we see that $[\uV \otimes r] \uplus [\uW \otimes s]$ is represented by $\diag^*(\uV \times \uM) \otimes rs$ for appropriate choices of representing cochains $\uV$ and $\uW$.
+In either case, letting $r$ stand for $1_n$ or $\frac{1}{d}$ and $s$ stand for $1_n$ or $\frac{1}{e}$, we see that $[\uV \otimes r] \gcup [\uW \otimes s]$ is represented by $\diag^*(\uV \times \uM) \otimes rs$ for appropriate choices of representing cochains $\uV$ and $\uW$.
 
 We must ensure that these definitions always apply and do not depend on the choices made.
 
@@ -2187,7 +2192,7 @@ We must ensure that these definitions always apply and do not depend on the choi
 	and we have $$\bd (\mc H \otimes \id_{\Z_n})(\uV \otimes 1_n) = (\uV'\otimes 1_n) - (\uV\otimes 1_n) -
 	(\mc H \otimes \id_{\Z_n})\bd (\uV \otimes 1_n).$$
 	But the last summand vanishes as $\uV \otimes 1_n$ is a cocycle by assumption.
-	So we can always find a $\uV' \otimes 1_n$ representing $[\uV \otimes 1_n] \in H^*_\Gamma(M;\Z_n)$ such that $\uV'$ is simply transverse to $\uW$, and so we can take $[\uV \otimes 1_n] \uplus [\uW \otimes 1_n] = [(\uV \uplus \uW)\otimes 1_n]$.
+	So we can always find a $\uV' \otimes 1_n$ representing $[\uV \otimes 1_n] \in H^*_\Gamma(M;\Z_n)$ such that $\uV'$ is simply transverse to $\uW$, and so we can take $[\uV \otimes 1_n] \gcup [\uW \otimes 1_n] = [(\uV \gcup \uW)\otimes 1_n]$.
 
 	Similarly, for $R= \Q$, we obtain a chain homotopy between $\uV \otimes \frac{1}{d}$ and $\uV' \otimes \frac{1}{d}$ with $\uV'$ simply transverse to $\uW$.
 
@@ -2198,13 +2203,13 @@ We must ensure that these definitions always apply and do not depend on the choi
 	By \cref{P: perturb transverse to map}, there is a proper universal homotopy that takes $\uZ$ to a $\uZ'$ that is simply transverse to $\uW$ and such that the trace of the homotopy of $\uV'-\uV$ is simply transverse to $\uW$.
 	In this case, taking $\uX = \uZ' + \mc H(\uV'-\uV)$, the boundary of $\uX \otimes 1_n$ is $(\uV'-\uV) \otimes 1_n$.
 	So by \cref{leibniz},
-	$$\bd ((\uX \uplus \uW)\otimes 1_n) = ((\bd \uX) \uplus \uW)\otimes 1_n +(-1)^{m-x}(\uX \uplus \bd \uW)\otimes 1_n.$$
+	$$\bd ((\uX \gcup \uW)\otimes 1_n) = ((\bd \uX) \gcup \uW)\otimes 1_n +(-1)^{m-x}(\uX \gcup \bd \uW)\otimes 1_n.$$
 	By assumption $\bd \uW \otimes 1_n = 0$, so $\bd \uW$ must be $n$ times some element of $C^*_\Gamma(M)$.
-	But then $\uX \uplus \bd \uW$ will also be a multiple of $n$, so the second term vanishes, while the first is $((\uV'-\uV)\uplus \uW) \otimes 1_n$.
-	Furthermore, employing \cref{S: chain products}, this is $(\uV' \uplus \uW)\otimes 1_n - (\uV \uplus \uW) \otimes 1_n$, and so the class $[(\uV \uplus \uW)\otimes 1_n]$ does not depend on the choice of cochain representative of $[\uV \otimes 1_n]$.
+	But then $\uX \gcup \bd \uW$ will also be a multiple of $n$, so the second term vanishes, while the first is $((\uV'-\uV)\gcup \uW) \otimes 1_n$.
+	Furthermore, employing \cref{S: chain products}, this is $(\uV' \gcup \uW)\otimes 1_n - (\uV \gcup \uW) \otimes 1_n$, and so the class $[(\uV \gcup \uW)\otimes 1_n]$ does not depend on the choice of cochain representative of $[\uV \otimes 1_n]$.
 
 	For $R=\Q$, by finding common denominators, we can write our cohomologous options as $(\uV'-\uV)\otimes \frac{1}{d}$ and the cohomology as $\uZ \otimes \frac{1}{d}$.
-	The remaining argument is essentially identical to conclude $\left[(\uV \uplus \uW)\otimes \frac{1}{de}\right] = \left[(\uV' \uplus \uW)\otimes \frac{1}{de}\right]$.
+	The remaining argument is essentially identical to conclude $\left[(\uV \gcup \uW)\otimes \frac{1}{de}\right] = \left[(\uV' \gcup \uW)\otimes \frac{1}{de}\right]$.
 \end{proof}
 
 \begin{theorem}
@@ -2233,7 +2238,7 @@ We must ensure that these definitions always apply and do not depend on the choi
 \begin{comment}
 Our focus will be primarily on the cup product for cohomology rather than at the cochain level, leaving that for other work.
 However, to define the cup product with coefficients, we first assume elements of $\V,\W \in H^*_{\Gamma}(M;R) = H^*(C^*_\Gamma(M) \otimes R)$ represented by cochains $\sum_i \underline{V_i} \otimes r_i$ and $\sum_j \underline{W_j} \otimes s_j$ such that each pair $\underline{V_i}, \underline{W_j})$ is simply transverse.
-Then we let $$\V \uplus \W = \sum_{ij} \left(\underline{V_i} \uplus \underline{W_j}\right) \otimes r_is_j.$$
+Then we let $$\V \gcup \W = \sum_{ij} \left(\underline{V_i} \gcup \underline{W_j}\right) \otimes r_is_j.$$
 We must show that this is always possible and independent of choices.
 
 \begin{theorem}
@@ -2292,7 +2297,7 @@ In general, the flow time $t$ required will depend on $V$ and $W$, but we can sa
 	\[
 	\begin{tikzcd} [row sep=tiny]
 		& C^*_{\Gamma \pf}(M) \otimes C^*_{\Gamma \pf}(M) \arrow[r, "\mc I \otimes \mc I"] & K^*(X) \otimes K^*(X) \arrow[dd, "\sms"] \\
-		F^*\otimes F^* \arrow[ur, in=180, out=45,"g\otimes g"] \arrow[dr, in=180, out=-45, "\f_t \circ g \; \uplus \; \f_{-t} \circ g"']& & \\
+		F^*\otimes F^* \arrow[ur, in=180, out=45,"g\otimes g"] \arrow[dr, in=180, out=-45, "\f_t \circ g \; \gcup \; \f_{-t} \circ g"']& & \\
 		& C^*_{\Gamma \pf}(M) \arrow[r, "\mc I"] & K^*(X).
 	\end{tikzcd}
 	\]
@@ -2313,7 +2318,7 @@ We again let $\mc J \colon K_*(X) \to C^\Gamma_*(M)$ be the map that takes a cub
 	Let $M$ be a manifold without boundary smoothly cubulated by the cubical complex $X$.
 	Let $\uV \in H^*_\Gamma(M)$ and $W \in H_*(X )$.
 	Then
-	$$\uV \nplus \mc J(W) = \mc J(\mc I(\uV)\frown W).$$
+	$$\uV \gcap \mc J(W) = \mc J(\mc I(\uV)\frown W).$$
 \end{theorem}
 
 Here the cap product on the left is our geometric cap product and the cap on the right is the cubical cap product.
@@ -2329,11 +2334,11 @@ Before proving the theorem, we note the following corollary.
 	Let $\uV \in H^*_\Gamma(M)$ and $\uW \in H_*^\Gamma(M)$.
 	Choose a cubulation $X$ of $M$.
 	As $\mc J \colon H_*(X) \to H_*^\Gamma(M)$ is an isomorphism by \cref{T: cubical homology iso}, we have by \cref{T: equivalent cap}
-	$$\uV\nplus \uW = \uV\nplus \mc J(\mc J^{-1}(\uW)) = \mc J(\mc I(\uV)\frown \mc J^{-1}(\uW)).$$
+	$$\uV\gcap \uW = \uV\gcap \mc J(\mc J^{-1}(\uW)) = \mc J(\mc I(\uV)\frown \mc J^{-1}(\uW)).$$
 	On the other hand, suppose $V \in H^*(X)$ and $W \in H_*(X)$.
 	Then $\mc I \colon H^*_\Gamma(M) \to H^*(X)$ is an isomorphism by \cref{T: intersection qi,R: intersection map extension} when all $H^i(M)$ are finitely generated.
 	So then
-	$$V\frown M = \mc J^{-1}(\mc J(\mc I\mc I^{-1}(V)\frown W)) = \mc J^{-1}(\mc I^{-1}(V) \nplus \mc J(W)).$$
+	$$V\frown M = \mc J^{-1}(\mc J(\mc I\mc I^{-1}(V)\frown W)) = \mc J^{-1}(\mc I^{-1}(V) \gcap \mc J(W)).$$
 
 	To relate with singular cubical cochains, we have equivalent formulas between cubical and singular cubical cap products, replacing $\mc J$ and $\mc I$ with the inclusion quasi-isomorphism $K_*(X) \into NK_*(M)$ of \cref{P: singular smooth cubes,T: cubical homology iso} and its dual quasi-isomorphism $NK^*(M) \to K^*(X)$.
 	The cubical/singular cubical version of the formula of \cref{T: equivalent cap} follows from the discussion in \cref{S: cubical products}, as noted following the proof of \cref{L: EZ for cubical}.
@@ -2341,7 +2346,7 @@ Before proving the theorem, we note the following corollary.
 
 We will approach the proof of \cref{T: equivalent cap} through a series of lemmas.
 The first two concern transversality.
-Then we have a series of lemmas that essentially consist of various reformulations of the cap products, eventually linking together the two terms of \cref{T: equivalent cap}.
+Then we have a series of lemmas that essentially consist of various reformulations of the geometric cap products, eventually linking together the two terms of \cref{T: equivalent cap}.
 Once we have all the lemma established, we explain how to tie them all together to prove the theorem.
 
 \begin{comment}
@@ -2483,7 +2488,7 @@ We also make the following definition.
 		& = \pi_1\diag (\diag^*(M \times V) \times_M W)&\text{by the above}\\
 		& = \pi_1((M \times V)\times_{M \times M}\diag(W))&\text{by naturality of cap products.}
 	\end{align*}
-	For the last equality, see \cref{P: natural cap} and its interpretation in terms of naturality of the cap product in \cref{S: (co)chain properties}.
+	For the last equality, see \cref{P: natural cap} and its interpretation in terms of naturality of the geometric cap product in \cref{S: (co)chain properties}.
 	\cref{P: natural cap} requires $\id_M \times r_V \colon M \times V \to M \times M$ to be transverse to $\diag \colon M \to M \times M$ and $W \to M$ to be transverse to the pullback of $M \times V$ by $\diag \colon M \to M \times M$ to
 	$(M \times V)\times_{M \times M}M \to M$.
 	The first requirement holds by \cref{L: M times transverse diag}.
@@ -2533,7 +2538,7 @@ We also make the following definition.
 	and by \cref{L: diagonal equivalence} this equals $\underline{\pi_1((M \times V)\times_{M \times M} \diag(\mc J(W)))}$.
 	Then by \cref{L: diagonal version of intersection},
 	$\pi_1((M \times V)\times_{M \times M} \diag(\mc J(W))) = V \times_M \mc J(W) \in PC_*^\Gamma(M)$.
-	Finally, $V \times_M \mc J(W)$ represents $\uV\nplus \mc J(W)$ by definition.
+	Finally, $V \times_M \mc J(W)$ represents $\uV\gcap \mc J(W)$ by definition.
 \end{proof}
 
 \subsection{Poincar\'e duality}\label{S: PD}
@@ -2547,7 +2552,7 @@ In \cref{T: PD}, we noticed that geometric homology and cohomology satisfy a ver
 	Then there is a commutative diagram of isomorphisms
 	\[
 	\begin{tikzcd}
-		H^{n-i}_\Gamma(M) \arrow{r}{\nplus \uM} \arrow[d, "\mc I","\cong"'] & H_i^\Gamma(M) \\
+		H^{n-i}_\Gamma(M) \arrow{r}{\gcap \uM} \arrow[d, "\mc I","\cong"'] & H_i^\Gamma(M) \\
 		H^{n-i}(X) \arrow{r}{\frown [M]} & H_i(X). \arrow[u, "\mc J"',,"\cong"]
 	\end{tikzcd}
 	\]
@@ -2563,14 +2568,14 @@ The corollary follows immediately from \cref{T: equivalent cap} and the followin
 \begin{proof}
 	It suffices to prove the lemma for $M$ connected.
 	Let $\uV \in H^m_\Gamma(M)$ be represented by a map $V = pt \into M$ taking the point to the center of an $m$-cube of the cubulation, co-oriented so that its normal co-orientation agrees with the orientation of $M$.
-	By \cref{P: cap with identity M}, as $\uM$ and $\mc J([M])$ are both represented by embeddings with the same orientation in a neighborhood of the embedded point $V$, the cap products $\uV\nplus \uM$ and $\uV\nplus \mc J([M])$ in $H_0^\Gamma(M)$ are each represented by the same point with its induced orientation (which by \cref{P: cap of immersions} will be the positive orientation).
+	By \cref{P: cap with identity M}, as $\uM$ and $\mc J([M])$ are both represented by embeddings with the same orientation in a neighborhood of the embedded point $V$, the cap products $\uV\gcap \uM$ and $\uV\gcap \mc J([M])$ in $H_0^\Gamma(M)$ are each represented by the same point with its induced orientation (which by \cref{P: cap of immersions} will be the positive orientation).
 	This is a generator of $H_0^\Gamma(M) \cong \Z$, as we can see, for example, via our homology isomorphism $H_*(NK_*(M)) \to H_*^\Gamma(M)$.
-	As $H^m_\Gamma(M) \cong H_0^\Gamma(M) \cong \Z$ by the isomorphisms between geometric and singular homology and cohomology, $\uV\nplus \colon H^m_\Gamma(M) \to H_0^\Gamma(M)$ must be injective as we have shown it is not the $0$ map.
-	Since we have shown $\uV\nplus\uM = \uV\nplus\mc J([M])$, we have $\uM = \mc J([M])$.
+	As $H^m_\Gamma(M) \cong H_0^\Gamma(M) \cong \Z$ by the isomorphisms between geometric and singular homology and cohomology, $\uV\gcap \colon H^m_\Gamma(M) \to H_0^\Gamma(M)$ must be injective as we have shown it is not the $0$ map.
+	Since we have shown $\uV\gcap\uM = \uV\gcap\mc J([M])$, we have $\uM = \mc J([M])$.
 \end{proof}
 
-With $\nplus \uM$ as our Poincar\'e duality map, the relation of \cref{P: compare cup and intersection orientations}, which in \cref{S: mixed formulas} became the chain/cochain formula
-$$(\uV\uplus \uW)\nplus \uM = (-1)^{(m-v)(m-w)}(\uV\nplus \uM)\bullet(\uW\nplus \uM) = (\uW\nplus \uM)\bullet(\uV\nplus \uM),$$
+With $\gcap \uM$ as our Poincar\'e duality map, the relation of \cref{P: compare cup and intersection orientations}, which in \cref{S: mixed formulas} became the chain/cochain formula
+$$(\uV\gcup \uW)\gcap \uM = (-1)^{(m-v)(m-w)}(\uV\gcap \uM)\bullet(\uW\gcap \uM) = (\uW\gcap \uM)\bullet(\uV\gcap \uM),$$
 demonstrates the usual relationship between intersection products and cup products that is well known for homology classes represented by embedded manifolds, cf.\ \cite[Section VI.11]{Bred97}.
 Here we see that this relationship extends not just for intersections of embedded manifolds but to all homology classes.
 Of course this is always possible if one takes the above formula as a defining formula for the intersection product, but here we see that the intersection product can always be defined geometrically in terms of fiber products.
@@ -2593,7 +2598,7 @@ We will show that when $M$ and $N$ are closed and oriented, these transfer maps 
 	Then the following diagrams commute:
 	\[
 	\begin{tikzcd}
-		H^{n-i}_\Gamma(N) \arrow{r}{f} \arrow[d, "\nplus \uN"] & H^{m-i}_\Gamma(M) \arrow[d, "\nplus \uM"] & H^{i}_\Gamma(M) \arrow{r}{f^*} \arrow[d, "\nplus \uM"] &[.75in] H^{i}_\Gamma(N) \arrow[d, "\nplus \uN"] \\
+		H^{n-i}_\Gamma(N) \arrow{r}{f} \arrow[d, "{\gcap} \uN"] & H^{m-i}_\Gamma(M) \arrow[d, "\gcap \uM"] & H^{i}_\Gamma(M) \arrow{r}{f^*} \arrow[d, "{\gcap} \uM"] &[.75in] H^{i}_\Gamma(N) \arrow[d, "\gcap \uN"] \\
 		H_i^\Gamma(N) \arrow{r}{f} & H_i^\Gamma(M) & H_{m-i}^\Gamma(M) \arrow[r,"(-1)^{i(m-n)}f^*"] & H_{n-i}^\Gamma(N).
 	\end{tikzcd}
 	\]
@@ -2602,18 +2607,18 @@ We will show that when $M$ and $N$ are closed and oriented, these transfer maps 
 \begin{proof}
 	We start with the diagram on the left.
 	Let $\uV \in H^{n-i}_\Gamma(N)$ be represented by a co-oriented map $r_v \colon V \to N$.
-	Then $\uV\nplus\uN$ is represented by the same map to $N$ with its induced orientation; see \cref{S: co-orientations}.
+	Then $\uV\gcap\uN$ is represented by the same map to $N$ with its induced orientation; see \cref{S: co-orientations}.
 	In particular, if $x \in V$ then $V$ is oriented at $x$ by the local orientation $\beta_V$ such that $(\beta_V,\beta_N)$ gives the co-orientation of $r_V$.
 	The path down then right is then the composition $fr_V$, considering $V$ with its orientation $\beta_V$.
 	On the other hand, by the definition in \cref{S: covariant functoriality}, the element $f(\uV)$ in $H^{m-i}_\Gamma(M)$ is represented by $fr_V$ co-oriented by composing the co-orientations of $r_V$ and $f$.
 	So if the co-orientation of $r_V$ is again $(\beta_V,\beta_N)$, the co-orientation of $fr_V$ representing $f(\uV)$ is $(\beta_V,\beta_N)*(\beta_N,\beta_M) = (\beta_V,\beta_M)$.
-	So $f(\uV)\nplus \uM$ is represented by $fr_V$ with $V$ oriented again by $\beta_V$.
+	So $f(\uV)\gcap \uM$ is represented by $fr_V$ with $V$ oriented again by $\beta_V$.
 	Thus the diagram commutes.
 
 	For the second diagram, let $r_V \colon V \to M$ represent $\uV \in H^{i}_\Gamma(M)$.
 	We can assume up to a homotopy that $f$ is smooth and transverse to $r_V$.
-	Then $f^*(\uV)$ is represented by the co-oriented pullback $V \times_M N \to N$, and $f^*(\uV)\nplus\uN$ is represented by the same map, now with the orientation on $V \times_M N$ induced by the pullback co-orientation and the orientation of $N$.
-	By the naturality of cap products, if we consider $f(f^*(\uV) \cap \uN)$, this is equal to $\uV \nplus f(\uN)$.
+	Then $f^*(\uV)$ is represented by the co-oriented pullback $V \times_M N \to N$, and $f^*(\uV)\gcap\uN$ is represented by the same map, now with the orientation on $V \times_M N$ induced by the pullback co-orientation and the orientation of $N$.
+	By the naturality of cap products, if we consider $f(f^*(\uV) \cap \uN)$, this is equal to $\uV \gcap f(\uN)$.
 	As the pushforward $f \colon H_*^\Gamma(N) \to H_*^\Gamma(M)$ is determined by composition with $f$ (see \cref{S: covariant functoriality}), this means that the composition right then down in the diagram is represented by $V \times_M N$ with its cap orientation, thinking of $f \colon N \to M$ as representing an element of $C_*^\Gamma(M)$.
 	If we consider $f \colon N \to M$ with the co-orientation $\hat N$ induced by the orientations of $M$ and $N$, then this prechain $f \colon N \to M$ is the cap orientation of $\hat N \times_M M$, again by \cref{P: cap with identity M}, so $V \times_M N$ with its cap orientation is $V \times_M (\hat N \times_M M)$, which by \cref{P: OC mixed associativity} is $(V \times_M \hat N) \times_M M$.
 	In other words, going right then down gives us the chain represented by the co-oriented fiber product of $V$ and $N$, followed by taking its induced orientation, i.e.\ it is $(V \times_M \hat N)\,\check{\vrule height1.3ex width0pt}$.
